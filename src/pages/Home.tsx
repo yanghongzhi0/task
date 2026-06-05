@@ -1,8 +1,16 @@
 import TaskForm from '@/components/TaskForm';
 import TaskList from '@/components/TaskList';
 import { ClipboardList } from 'lucide-react';
+import { useEffect } from 'react';
+import { useTaskStore } from '@/store/useTaskStore';
 
 export default function Home() {
+  const fetchTasks = useTaskStore((state) => state.fetchTasks);
+
+  useEffect(() => {
+    fetchTasks();
+  }, [fetchTasks]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8 px-4">
       <div className="max-w-6xl mx-auto">
